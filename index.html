@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EONET NMS</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        <i class="fas fa-network-wired"></i>
+
+        <h2>EONET NMS</h2>
+
+        <p>Network Monitoring System</p>
+
+    </div>
+
+    <ul>
+
+        <li class="menu active"
+        onclick="showPage('dashboard',this)">
+
+            <i class="fas fa-chart-line"></i>
+            Dashboard
+
+        </li>
+
+        <li class="menu"
+        onclick="showPage('pppactive',this)">
+
+            <i class="fas fa-users"></i>
+            PPP Active
+
+        </li>
+
+        <li class="menu"
+        onclick="showPage('pppoffline',this)">
+
+            <i class="fas fa-user-xmark"></i>
+            PPP Offline
+
+        </li>
+
+        <li class="menu"
+        onclick="showPage('resource',this)">
+
+            <i class="fas fa-server"></i>
+            Router Resource
+
+        </li>
+
+        <li class="menu"
+        onclick="showPage('interface',this)">
+
+            <i class="fas fa-satellite-dish"></i>
+            Interface Traffic
+
+        </li>
+
+        <li class="menu"
+        onclick="showPage('logs',this)">
+
+            <i class="fas fa-file-lines"></i>
+            System Log
+
+        </li>
+
+    </ul>
+
+</div>
+
+<div class="main">
+
+<!-- DASHBOARD -->
+
+<section
+id="dashboard"
+class="page active-page">
+
+    <div class="topbar">
+
+        <h1>Dashboard Monitoring Mikrotik</h1>
+
+        <div class="router-status">
+
+            <span class="dot"></span>
+
+            Router Connected
+
+        </div>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="icon">
+
+                <i class="fas fa-users"></i>
+
+            </div>
+
+            <div>
+
+                <h2 id="pppOnline">0</h2>
+
+                <p>PPP Online</p>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon">
+
+                <i class="fas fa-user-xmark"></i>
+
+            </div>
+
+            <div>
+
+                <h2 id="pppOffline">0</h2>
+
+                <p>PPP Offline</p>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon">
+
+                <i class="fas fa-download"></i>
+
+            </div>
+
+            <div>
+
+                <h2 id="downloadTraffic">0 Mbps</h2>
+
+                <p>Download</p>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon">
+
+                <i class="fas fa-upload"></i>
+
+            </div>
+
+            <div>
+
+                <h2 id="uploadTraffic">0 Mbps</h2>
+
+                <p>Upload</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="graph-box">
+
+        <h2>Realtime Traffic</h2>
+
+        <canvas id="trafficChart"></canvas>
+
+    </div>
+
+</section>
+  <!-- ========================= -->
+<!-- PPP ACTIVE -->
+<!-- ========================= -->
+
+<section id="pppactive" class="page">
+
+    <div class="page-header">
+
+        <h1>PPP Active User</h1>
+
+    </div>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Username</th>
+                    <th>IP Address</th>
+                    <th>Uptime</th>
+                    <th>Download</th>
+                    <th>Upload</th>
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="pppActiveBody">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- ========================= -->
+<!-- PPP OFFLINE -->
+<!-- ========================= -->
+
+<section id="pppoffline" class="page">
+
+    <div class="page-header">
+
+        <h1>PPP Offline User</h1>
+
+    </div>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Username</th>
+                    <th>Last IP</th>
+                    <th>Last Seen</th>
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="pppOfflineBody">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- ========================= -->
+<!-- ROUTER RESOURCE -->
+<!-- ========================= -->
+
+<section id="resource" class="page">
+
+    <div class="page-header">
+
+        <h1>Router Resource</h1>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="icon">
+
+                <i class="fas fa-microchip"></i>
+
+            </div>
+
+            <div>
+
+                <h2 id="cpuUsage">0%</h2>
+
+                <p>CPU Usage</p>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon">
+
+                <i class="fas fa-memory"></i>
+
+            </div>
+
+            <div>
+
+                <h2 id="ramUsage">0%</h2>
+
+                <p>RAM Usage</p>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon">
+
+                <i class="fas fa-hdd"></i>
+
+            </div>
+
+            <div>
+
+                <h2 id="diskUsage">0%</h2>
+
+                <p>Disk Usage</p>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon">
+
+                <i class="fas fa-clock"></i>
+
+            </div>
+
+            <div>
+
+                <h2 id="uptime">0d</h2>
+
+                <p>Router Uptime</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================= -->
+<!-- INTERFACE TRAFFIC -->
+<!-- ========================= -->
+
+<section id="interface" class="page">
+
+    <div class="page-header">
+
+        <h1>Interface Traffic</h1>
+
+    </div>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Interface</th>
+                    <th>RX Rate</th>
+                    <th>TX Rate</th>
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="interfaceBody">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- ========================= -->
+<!-- SYSTEM LOG -->
+<!-- ========================= -->
+
+<section id="logs" class="page">
+
+    <div class="page-header">
+
+        <h1>System Log</h1>
+
+    </div>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Waktu</th>
+                    <th>Aktivitas</th>
+                    <th>Keterangan</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="logBody">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
